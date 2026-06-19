@@ -15,6 +15,7 @@ import com.pedropathing.geometry.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.globals.Localization;
@@ -27,7 +28,7 @@ import org.firstinspires.ftc.teamcode.util.TelemetryGroup;
 import java.util.List;
 
 @Configurable
-@TeleOp(name = "Red Teleop1", group = "TeleOp")
+@TeleOp(name = "RED TELEOP TEST", group = "TeleOp")
 public class Redteleop1 extends OpMode {
 
     private TelemetryManager telemetryM;
@@ -50,7 +51,8 @@ public class Redteleop1 extends OpMode {
 
     public double intakePower   = 0.0;
     public double transferPower = 0.0;
-
+    private final ElapsedTime stopperTimer = new ElapsedTime();
+    private boolean waitingForIntake = false;
     // ── Shooter tuning state ──────────────────────────────────────
     private double  manualHoodPos  = 0.55;
     private double  manualRPM      = 0;
@@ -146,15 +148,23 @@ public class Redteleop1 extends OpMode {
         }
 
         if (gamepad1.left_bumper) {
-            intake.openStopper(true);
-            if (getDistance() > 100) {
-                intake.powerFullIntake(intake.farSideSpeed);
-            } else {
+
+            if (!waitingForIntake) {
+                intake.openStopper(true);
+                stopperTimer.reset();
+                waitingForIntake = true;
+            }
+
+            if (stopperTimer.milliseconds() >= 60) {
                 intake.powerFullIntake(intake.intakeSpeed);
             }
+
+        } else {
+            waitingForIntake = false;
         }
 
         if (gamepad1.leftBumperWasReleased()) {
+            waitingForIntake = false;
             intake.openStopper(false);
             intake.powerFullIntake(0.0);
         }
