@@ -36,6 +36,7 @@ public class ShooterInterPLUT {
         shooterLeft  = hwMap.get(DcMotorEx.class, SHOOTER_LEFT);
         shooterRight = hwMap.get(DcMotorEx.class, SHOOTER_RIGHT);
         hoodServo    = hwMap.get(Servo.class, HOOD_SERVO);
+        hoodServo.setDirection(Servo.Direction.REVERSE);
 
         // Modes
         shooterLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -50,8 +51,8 @@ public class ShooterInterPLUT {
         shooterRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // PIDF (same for both)
-        shooterLeft.setVelocityPIDFCoefficients(500, 0, 0, 25);
-        shooterRight.setVelocityPIDFCoefficients(500, 0, 0, 25);
+        shooterLeft.setVelocityPIDFCoefficients(400, 0, 0, 22);
+        shooterRight.setVelocityPIDFCoefficients(400, 0, 0, 22);
 //        shooterLeft.setVelocityPIDFCoefficients(85, 0, 0, 16.4);
 //        shooterRight.setVelocityPIDFCoefficients(300, 0.5, 0, 14.5);
 
@@ -75,9 +76,9 @@ public class ShooterInterPLUT {
         addPoint(DIST_7, RPM_7, HOOD_7);
         addPoint(DIST_8, RPM_8, HOOD_8);
         addPoint(DIST_9, RPM_9, HOOD_9);
-        addPoint(DIST_10, RPM_10, HOOD_10);
-        addPoint(DIST_11, RPM_11, HOOD_11);
-        addPoint(DIST_12, RPM_12, HOOD_12);
+//        addPoint(DIST_10, RPM_10, HOOD_10);
+//        addPoint(DIST_11, RPM_11, HOOD_11);
+//        addPoint(DIST_12, RPM_12, HOOD_12);
 
         rpmLUT.createLUT();
         hoodLUT.createLUT();

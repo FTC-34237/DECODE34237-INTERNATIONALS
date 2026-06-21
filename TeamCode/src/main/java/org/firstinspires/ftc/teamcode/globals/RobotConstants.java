@@ -29,7 +29,7 @@ public class RobotConstants {
     public static final double BLUE_GOAL_Y = 140.0;
 
     public static Pose blueGoalPose = new Pose(2, 141, Math.toRadians(90));
-    public static Pose redGoalPose  = new Pose(144, 140, Math.toRadians(90));
+    public static Pose redGoalPose  = new Pose(144, 144, Math.toRadians(90));
     public static Pose redDistancePose = new Pose(141, 141, Math.toRadians(90));
 
     public static String chosenAlliance = "RED";
@@ -48,11 +48,17 @@ public class RobotConstants {
      * Constants for Goal
      * Replaces the InterpLut DIST, RPM And HOOD corresponding here for both sides of goal
      */
-    public static double DIST_11 = 143.0, DIST_8 = 130, DIST_7 = 126, DIST_12 = 114.3, DIST_0 = 25.9, DIST_1 = 31.7,  DIST_2 = 51.3, DIST_9 = 66.1, DIST_3 = 63.2,  DIST_4 = 81.6, DIST_10 = 84.4, DIST_5 = 87.4, DIST_6 = 91.7;
-    public static double RPM_11 = 3130, RPM_8 = 3050, RPM_7 = 2980, RPM_12 = 3000, RPM_0 = 2080, RPM_1 = 2080, RPM_2 = 2195, RPM_9 = 2430, RPM_3 = 2280, RPM_4 = 2500, RPM_5 = 2780, RPM_10 = 2880, RPM_6 = 2655;
-    public static double HOOD_11 = 0.220, HOOD_8 = 0.220, HOOD_7 = 0.230, HOOD_12 = 0.230, HOOD_0 = 0.470, HOOD_1 = 0.470, HOOD_2 = 0.490, HOOD_9 = 0.490, HOOD_3 = 0.450, HOOD_4 = 0.380, HOOD_10 = 0.290, HOOD_5 = 0.300, HOOD_6 = 0.380;
+//    public static double DIST_0 = 45.97, DIST_1 = 54.34, DIST_2 = 65.67, DIST_3 = 75.7, DIST_4 = 85.02, DIST_5 = 96.93, DIST_6 = 105.41, DIST_7 = 115.67, DIST_8 = 130, DIST_9 = 145.81;
+//
+////    public static double RPM_0 = 1900, RPM_1 = 1950, RPM_2 = 2100, RPM_3 = 2250, RPM_4 = 2350, RPM_5 = 2550, RPM_6 = 2675, RPM_7 = 2800, RPM_8 = 3100, RPM_9 = 3250;
+//public static double RPM_0 = 2040, RPM_1 = 2090, RPM_2 = 2240, RPM_3 = 2590, RPM_4 = 2690, RPM_5 = 2890, RPM_6 = 3015, RPM_7 = 3040, RPM_8 = 3440, RPM_9 = 3690;
+//    public static double HOOD_0 = 0, HOOD_1 = 0.1, HOOD_2 = 0.2, HOOD_3 = 0.4, HOOD_4 = 0.5, HOOD_5 = 0.6, HOOD_6 = 0.75, HOOD_7 = 0.888, HOOD_8 = 0.98, HOOD_9 = 1;
 
+    public static double DIST_0 = 56.33, DIST_1 = 66.32, DIST_2 = 75.94, DIST_3 = 85.19, DIST_4 = 95.27, DIST_5 = 105.57, DIST_6 = 115.62, DIST_7 = 132.07, DIST_8 = 145, DIST_9 = 145.81;
 
+    //    public static double RPM_0 = 1900, RPM_1 = 1950, RPM_2 = 2100, RPM_3 = 2250, RPM_4 = 2350, RPM_5 = 2550, RPM_6 = 2675, RPM_7 = 2800, RPM_8 = 3100, RPM_9 = 3250;
+    public static double RPM_0 = 2050, RPM_1 = 2550, RPM_2 = 2480, RPM_3 = 2400, RPM_4 = 2570, RPM_5 = 2720, RPM_6 = 3000, RPM_7 = 3440, RPM_8 = 3640, RPM_9 = 3790;
+    public static double HOOD_0 = 0.1, HOOD_1 = 0.7, HOOD_2 = 0.75, HOOD_3 = 0.8, HOOD_4 = 0.9, HOOD_5 = 0.9, HOOD_6 = 0.9, HOOD_7 = 1.0, HOOD_8 = 1.0, HOOD_9 = 1;
 
 
 

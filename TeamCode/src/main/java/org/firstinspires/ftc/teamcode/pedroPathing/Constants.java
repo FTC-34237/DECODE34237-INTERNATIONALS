@@ -30,7 +30,7 @@ public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
             .mass(15)
             .headingPIDFCoefficients(new PIDFCoefficients(1.1,0.0, 0.02, 0.01))
-            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(0.09, 0.05938, 0.002386))
+            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(0.3, 0.05938, 0.002386))
             .centripetalScaling(0)
             ;
 

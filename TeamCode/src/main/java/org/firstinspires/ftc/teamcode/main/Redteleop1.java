@@ -41,12 +41,12 @@ public class Redteleop1 extends OpMode {
     private Follower follower;
     private PedroLocalization pedroLocalization;
 
-    private final Pose startPose    = new Pose(130, 80.668, Math.toRadians(0));
+    private final Pose startPose    = new Pose(130, 77.668, Math.toRadians(0));
     public Pose goalPose;
 
     public static boolean autoShooter = false;
 
-    public static final Pose resetPosNear = new Pose(130.294, 80.668, Math.toRadians(0));
+    public static final Pose resetPosNear = new Pose(130.294, 77.668, Math.toRadians(0));
     public static final Pose resetPosFar  = new Pose(10.74, 10.1, Math.toRadians(180));
 
     public double intakePower   = 0.0;
@@ -54,7 +54,7 @@ public class Redteleop1 extends OpMode {
     private final ElapsedTime stopperTimer = new ElapsedTime();
     private boolean waitingForIntake = false;
     // ── Shooter tuning state ──────────────────────────────────────
-    private double  manualHoodPos  = 0.55;
+    private double  manualHoodPos  = 0.1;
     private double  manualRPM      = 0;
     private boolean lastDpadRight  = false;
     private boolean lastDpadLeft   = false;
@@ -144,13 +144,13 @@ public class Redteleop1 extends OpMode {
         }
 
         if (gamepad1.backWasPressed()) {
-            intake.openStopper(true);
+            intake.openStopper(false);
         }
 
         if (gamepad1.left_bumper) {
 
             if (!waitingForIntake) {
-                intake.openStopper(true);
+                intake.openStopper(false);
                 stopperTimer.reset();
                 waitingForIntake = true;
             }
@@ -165,7 +165,7 @@ public class Redteleop1 extends OpMode {
 
         if (gamepad1.leftBumperWasReleased()) {
             waitingForIntake = false;
-            intake.openStopper(false);
+            intake.openStopper(true);
             intake.powerFullIntake(0.0);
         }
 
