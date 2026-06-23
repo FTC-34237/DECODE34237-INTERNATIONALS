@@ -28,8 +28,8 @@ import org.firstinspires.ftc.teamcode.util.TelemetryGroup;
 import java.util.List;
 
 @Configurable
-@TeleOp(name = "RED TELEOP TEST", group = "TeleOp")
-public class Redteleop1 extends OpMode {
+@TeleOp(name = "Red Teleop Near", group = "TeleOp")
+public class RedTeleOpNear extends OpMode {
 
     private TelemetryManager telemetryM;
     private TelemetryGroup telemetryGroup;
@@ -41,12 +41,12 @@ public class Redteleop1 extends OpMode {
     private Follower follower;
     private PedroLocalization pedroLocalization;
 
-    private final Pose startPose    = new Pose(130, 77.668, Math.toRadians(0));
+    private final Pose startPose    = new Pose(130, 85.668, Math.toRadians(0));
     public Pose goalPose;
 
     public static boolean autoShooter = false;
 
-    public static final Pose resetPosNear = new Pose(130.294, 77.668, Math.toRadians(0));
+    public static final Pose resetPosNear = new Pose(130.294, 85.668, Math.toRadians(0));
     public static final Pose resetPosFar  = new Pose(10.74, 10.1, Math.toRadians(180));
 
     public double intakePower   = 0.0;
@@ -108,8 +108,10 @@ public class Redteleop1 extends OpMode {
             module.clearBulkCache();
         }
 
+
         Localization.update();
         Pose robotPose = getPose();
+
 
         follower.setTeleOpDrive(
                 -gamepad1.left_stick_y,
@@ -143,7 +145,7 @@ public class Redteleop1 extends OpMode {
             gamepad1.rumble(200);
         }
 
-        if (gamepad1.backWasPressed()) {
+        if (gamepad2.backWasPressed()) {
             intake.openStopper(false);
         }
 
@@ -168,7 +170,9 @@ public class Redteleop1 extends OpMode {
             intake.openStopper(true);
             intake.powerFullIntake(0.0);
         }
-
+        if  (gamepad2.left_trigger > 0.1) {
+            intake.powerTransfer(1.0);
+        }
         // ── Shooter controls ──────────────────────────────────────
 
         // Toggle auto shoot mode
@@ -211,20 +215,15 @@ public class Redteleop1 extends OpMode {
         lastDpadUp   = dpadUp;
         lastDpadDown = dpadDown;
 
-        // ── Pose reset ────────────────────────────────────────────
-        double shotDistanceMeters = robotPose.distanceFrom(goalPose) * 0.0254;
 
-        if (shotDistanceMeters < 2.6) {
-            intake.intakeSpeed = 1.0;
+
+
+        // ── Pose reset ────────────────────────────────────────────
+        double shotDistanceMeters = robotPose.distanceFrom(goalPose);
+
             if (gamepad1.right_trigger > 0.1) {
                 follower.setPose(resetPosNear);
             }
-        } else {
-            intake.intakeSpeed = 1.0;
-            if (gamepad1.right_trigger > 0.1) {
-                follower.setPose(resetPosFar);
-            }
-        }
 
         // ── Shooter update ────────────────────────────────────────
         shooter.update();
@@ -250,12 +249,12 @@ public class Redteleop1 extends OpMode {
 
         telemetryGroup.addData("Turret Target Heading", targetHeading);
         telemetryGroup.addData("Current Servo Position", turret.getServoPosition());
+        telemetryGroup.addData("Current Goal Pose", goalPose);
 
+        telemetryGroup.addData("Current Goal shoot dist", robotPose.distanceFrom(goalPose));
         telemetryGroup.addData("Transfer Amps",    intake.transfer.getCurrent(CurrentUnit.AMPS));
         telemetryGroup.addData("Intake Amps",      intake.intake.getCurrent(CurrentUnit.AMPS));
 
-        telemetryGroup.addData("S1", intake.isBallDetected01());
-        telemetryGroup.addData("S2", intake.isBallDetected02());
 
         telemetryGroup.update();
     }

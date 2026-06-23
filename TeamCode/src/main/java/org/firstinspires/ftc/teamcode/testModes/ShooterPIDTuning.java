@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.util.Range;
 
 
 import org.firstinspires.ftc.teamcode.globals.Localization;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.TelemetryGroup;
@@ -34,6 +35,10 @@ public class ShooterPIDTuning extends OpMode {
     private Turret turret;
     private Shooter shooter;
     private Follower follower;
+    private Intake intake;
+    public double intakePower = 0.0;
+    public double transferPower = 0.0;
+    public double stopperPosition = 0.0;
 
     private final Pose startPose = new Pose(72, 72, Math.toRadians(90));
     public Pose goalPose;
@@ -62,6 +67,8 @@ public class ShooterPIDTuning extends OpMode {
         follower.setStartingPose(startPose);
         Localization.init(follower);
 
+        intake = new Intake(hardwareMap, telemetryM);
+
         chosenAlliance = "RED";
         goalPose = chosenAlliance.equals("RED") ? redGoalPose : blueGoalPose;
 
@@ -87,10 +94,10 @@ public class ShooterPIDTuning extends OpMode {
             module.clearBulkCache();
         }
 
-//        shooter.controllerLeft.setPIDF(P, I, 0, 0);
-//        shooter.controllerLeft.setFeedforward(kV, 0.0, kS);
-//        shooter.controllerRight.setPIDF(P, I, 0, 0);
-//        shooter.controllerRight.setFeedforward(kV, 0.0, kS);
+        shooter.controllerLeft.setPIDF(P, I, 0, 0);
+        shooter.controllerLeft.setFeedforward(kV, 0.0, kS);
+        shooter.controllerRight.setPIDF(P, I, 0, 0);
+        shooter.controllerRight.setFeedforward(kV, 0.0, kS);
 
 
         Localization.update();
@@ -117,6 +124,20 @@ public class ShooterPIDTuning extends OpMode {
             targetVelocity -= 20;
         }
 
+        if (gamepad1.a) {
+            intake.powerFullIntake(1.0);
+        }
+        if (gamepad1.b) {
+            intake.powerFullIntake(0);
+        }
+
+        if (gamepad1.x) {
+            intake.powerIntake(1.0);
+        }
+        if (gamepad1.y) {
+            intake.powerTransfer(1.0);
+        }
+
         double shotDistanceMeters = robotPose.distanceFrom(goalPose) * 0.0254;
         double actualVelocityRight = shooter.shooterRight.getVelocity();
         double actualVelocityLeft = shooter.shooterLeft.getVelocity();
@@ -128,8 +149,8 @@ public class ShooterPIDTuning extends OpMode {
 
         double errorRight = targetVelocity - shooter.shooterRight.getVelocity();
         double errorLeft = targetVelocity - shooter.shooterLeft.getVelocity();
-//        shooter.shooterRight.setPower(shooter.controllerRight.calculate(errorRight, targetVelocity, 0.0));
-//        shooter.shooterLeft.setPower(shooter.controllerLeft.calculate(errorLeft, targetVelocity, 0.0));
+        shooter.shooterRight.setPower(shooter.controllerRight.calculate(errorRight, targetVelocity, 0.0));
+        shooter.shooterLeft.setPower(shooter.controllerLeft.calculate(errorLeft, targetVelocity, 0.0));
 
 
 

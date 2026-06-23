@@ -39,8 +39,8 @@ public class Shooter extends SubsystemBase {
 
     public final double encoderResolution = 28.0; // TODO: This is the shooter motors' ticks resolution (on the goBILDA site). For 6000 rpm, it is 28.0;
     public final double motorToFlywheelRatio = 1.0; // TODO: This is the gear ratio from the shooter motors to the flywheel. flywheelTeeth/motorTeeth
-    public static double verticalDifference = 0.73; // TODO: This should be your vertical distance from the point where the balls (middle of shooter) are launched to the height of the goal (top of white part of the April Tag).
-    public static double powerConstant = 1.7; // TODO: Tune this until the balls go in from most distances. Ideal range is 2-2.5. (A lower power constant means that the energy loss is less when shooting)
+    public static double verticalDifference = 0.67564; // TODO: This should be your vertical distance from the point where the balls (middle of shooter) are launched to the height of the goal (top of white part of the April Tag).
+    public static double powerConstant = 2.5; // TODO: Tune this until the balls go in from most distances. Ideal range is 2-2.5. (A lower power constant means that the energy loss is less when shooting)
     public static double shooterDistanceBias = 0; // In meters; best to keep at 0; you should only use if there is a genuine bias and not a power constants issue.
 
     // The variable names are kind of unintuitive here, but it should be fine as long as you set the constants properly.
@@ -49,7 +49,7 @@ public class Shooter extends SubsystemBase {
     // You can either do this manually using a protractor and measuring the exact moment the ball is launched (should be approx. center of the ball).
     // OR you can check the CAD and do this (with the CAD measurement method, you need to make sure that the hood is set to the same position as the servo position in real life).
 
-    public double minimumHoodPos = 0; // TODO: This will be your minimum hood servo position, at minimum hood angle degree (for example, servo position 0 at launch angle 80 degrees - lower hood angle, higher shots, higher trajectory).
+    public double minimumHoodPos = 0.1; // TODO: This will be your minimum hood servo position, at minimum hood angle degree (for example, servo position 0 at launch angle 80 degrees - lower hood angle, higher shots, higher trajectory).
     public double maximumHoodPos = 1.0; // TODO: This will be your maximum hood servo position, at maximum hood angle degree (for example, servo position 1 at launch angle 20 degrees - higher hood angle, lower shots, flatter trajectory).
     // Change the values inside the brackets in degrees; it will be converted to radians.
     public static double minHoodPosRad = Math.toRadians(32.48); // TODO: This should be the launch angle of the ball when the hood servo is at minimum hood position (higher shots, higher trajectory).
@@ -65,21 +65,21 @@ public class Shooter extends SubsystemBase {
      *     public final double kV = 0.00039;
      *     public final double kS = 0.03;
      */
-//    public PIDFController controllerRight;
-//    public PIDFController controllerLeft;
-//    public final double P = 0.0075;
-//    public final double I = 0;
-//    public final double kV = 0.00039;
-//    public final double kS = 0.03;
+    public PIDFController controllerRight;
+    public PIDFController controllerLeft;
+    public final double P = 0.02; //0.0075;
+    public final double I = 0;
+    public final double kV = 0.000415;//0.00039;
+    public final double kS = 0.005;//0.03;
 
     /**
      * To change from custom PIDF Controller to Inbuilt, uncomment this
      */
 
-    public static double velocityP = 580;
-    public static double velocityI = 0;
-    public static double velocityD = 0;
-    public static double velocityF = 2;
+//    public static double velocityP = 580;
+//    public static double velocityI = 0;
+//    public static double velocityD = 0;
+//    public static double velocityF = 2;
 
     public static double hoodCompMin = 80;
 
@@ -102,10 +102,10 @@ public class Shooter extends SubsystemBase {
          *         controllerRight.setFeedforward(kV, 0.0, kS);
          *         controllerLeft.setFeedforward(kV, 0.0, kS);
          */
-//        controllerRight = new PIDFController(P, I, 0.0, 0);
-//        controllerLeft = new PIDFController(P, I, 0.0, 0);
-//        controllerRight.setFeedforward(kV, 0.0, kS);
-//        controllerLeft.setFeedforward(kV, 0.0, kS);
+        controllerRight = new PIDFController(P, I, 0.0, 0);
+        controllerLeft = new PIDFController(P, I, 0.0, 0);
+        controllerRight.setFeedforward(kV, 0.0, kS);
+        controllerLeft.setFeedforward(kV, 0.0, kS);
 
         // TODO: Make sure both the motors tick together (both should have positive encoder ticks together). If not, then use .setDirection() method.
         shooterLeft.setDirection(DcMotorEx.Direction.REVERSE);
@@ -118,10 +118,10 @@ public class Shooter extends SubsystemBase {
          * To change from custom PIDF Controller to Inbuilt, uncomment this
          */
 
-        PIDFCoefficients shooterPIDF =
-                new PIDFCoefficients(velocityP, velocityI, velocityD, velocityF);
-        shooterLeft.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
-        shooterRight.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
+//        PIDFCoefficients shooterPIDF =
+//                new PIDFCoefficients(velocityP, velocityI, velocityD, velocityF);
+//        shooterLeft.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
+//        shooterRight.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
 
         controlHubVoltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
 
@@ -169,15 +169,15 @@ public class Shooter extends SubsystemBase {
 
         double errorRight = targetVelocity - shooterRight.getVelocity();
         double errorLeft = targetVelocity - shooterLeft.getVelocity();
-//        shooterRight.setPower((12/currentVoltage)  * controllerRight.calculate(errorRight, targetVelocity, 0.0));
-//        shooterLeft.setPower((12/currentVoltage)  * controllerLeft.calculate(errorRight, targetVelocity, 0.0));
+        shooterRight.setPower((12/currentVoltage)  * controllerRight.calculate(errorRight, targetVelocity, 0.0));
+        shooterLeft.setPower((12/currentVoltage)  * controllerLeft.calculate(errorRight, targetVelocity, 0.0));
 
         /**
          * To change from custom PIDF Controller to Inbuilt, uncomment this
          */
 
-        shooterRight.setVelocity(targetVelocity);
-        shooterLeft.setVelocity(targetVelocity);
+//        shooterRight.setVelocity(targetVelocity);
+//        shooterLeft.setVelocity(targetVelocity);
     }
 
 //    public double manualFar( double targetVel){
@@ -210,11 +210,11 @@ public class Shooter extends SubsystemBase {
     }
 
     public double getTicksFromBallSpeed(double speed) {
-        return (encoderResolution * motorToFlywheelRatio * powerConstant * speed/(2 * Math.PI * 0.036));
+        return (encoderResolution * motorToFlywheelRatio * powerConstant * speed/(2 * Math.PI * 0.096));
     }
 
     public double getBallSpeedFromTicks(double ticksPerSecond) {
-        return (ticksPerSecond * Math.PI * 0.036 * 2) / (encoderResolution * powerConstant * motorToFlywheelRatio);
+        return (ticksPerSecond * Math.PI * 0.096 * 2) / (encoderResolution * powerConstant * motorToFlywheelRatio);
     }
 
     public boolean atSpeed() {

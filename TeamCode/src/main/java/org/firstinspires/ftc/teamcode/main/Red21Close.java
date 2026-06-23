@@ -54,15 +54,16 @@ public class Red21Close extends LinearOpMode {
     // Ported as-is from the CommandOpMode version.
     private final Pose startPose = new Pose(109.60700389105058, 134.94163424124514, H90);
 
-    private final Pose firstMark = new Pose(104, 87, H60);
+    private final Pose firstMark = new Pose(100, 87, H60);
     private final Pose firstMarkTowardsGoal = new Pose(117.5, 84.5, H0);
     private final Pose firstShoot = new Pose(96, 80, H0);
-    private final Pose postFirstShoot = new Pose(82, 70, H0);
+    private final Pose postFirstShoot = new Pose(85, 70, H0);
+    private final Pose postFirstShoot1 = new Pose(85.37354085603113, 70.83268482490273, H0);
     private final Pose secondMark = new Pose(94, 55, H60);
     private final Pose secondMarkTowardsGoal = new Pose(120, 55, H0);
     private final Pose secondShoot = new Pose(100, 92, H0);
 
-    private final Pose collectRamp = new Pose(138.7, 60.3, Math.toRadians(24.5));
+    private final Pose collectRamp = new Pose(135.3, 61, Math.toRadians(26.8));
     private final Pose preRamp = new Pose(125, 54.5, Math.toRadians(10));
     private final Pose postRamp = new Pose(131.5, 54.5, Math.toRadians(2.5));
 
@@ -86,7 +87,7 @@ public class Red21Close extends LinearOpMode {
         // aim target. ShooterInterPLUT's distance calc uses RED_GOAL_X/Y from
         // RobotConstants instead, which weren't overridden, so this only
         // changes where the turret points, not the RPM/hood lookup.
-        RobotConstants.redGoalPose = new Pose(141, 140, Math.toRadians(90));
+        RobotConstants.redGoalPose = new Pose(141, 143, Math.toRadians(90));
 
         pedroLoc = new PedroLocalization(follower);
 
@@ -117,44 +118,33 @@ public class Red21Close extends LinearOpMode {
         servoOpen();
         follow(path0);
         shooterSequence();
-        RobotConstants.redGoalPose = new Pose(141, 136, Math.toRadians(90));
+        RobotConstants.redGoalPose = new Pose(141, 143, Math.toRadians(90));
+        shooter.setRPM(2630);
         follow(path2);
-        intakeOff();
-        servoOpen();
         shooterSequence();
 
         follow(path4);
         waitMillis(800);
-        intakeOff();
-        servoOpen();
         follow(path6);
         shooterSequence();
 
         follow(path10);
         waitMillis(900);
-        intakeOff();
-        servoOpen();
         follow(path6);
         shooterSequence();
 
         // "parallel": open the stopper before the blocking follow() call so
         // it's already open for the whole time path1 is being driven.
         follow(path1);
-        intakeOff();
-        servoOpen();
         shooterSequence();
 
         follow(path10);
         waitMillis(700);
-        intakeOff();
-        servoOpen();
         follow(path6);
         shooterSequence();
 
         follow(path10);
         waitMillis(700);
-        intakeOff();
-        servoOpen();
         follow(path6);
         shooterSequence();
 
@@ -175,7 +165,7 @@ public class Red21Close extends LinearOpMode {
         path0 = follower.pathBuilder()
                 .addPath(new BezierLine(
                         startPose,
-                        postFirstShoot
+                        postFirstShoot1
                 ))
                 .setHeadingInterpolation(
                         HeadingInterpolator.piecewise(
@@ -292,7 +282,7 @@ public class Red21Close extends LinearOpMode {
         path10 = follower.pathBuilder()
                 .addPath(new BezierLine(
                         postFirstShoot,
-                        new Pose(collectRamp.getX(), collectRamp.getY() - 1.2, collectRamp.getHeading())
+                        new Pose(collectRamp.getX(), collectRamp.getY() - 0.6, collectRamp.getHeading())
                 ))
                 .setHeadingInterpolation(
                         HeadingInterpolator.piecewise(
@@ -369,7 +359,7 @@ public class Red21Close extends LinearOpMode {
         while (opModeIsActive() && follower.isBusy()) {
             Localization.update(); // also calls follower.update() internally
             shooter.update();
-            turret.setPosition(0.47);
+            turret.periodic();
 
             telemetry.addData("X", follower.getPose().getX());
             telemetry.addData("Y", follower.getPose().getY());

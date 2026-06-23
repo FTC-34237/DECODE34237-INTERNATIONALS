@@ -30,8 +30,8 @@ public class Intake extends SubsystemBase {
     public static double intakeSpeed = 1.0;
     public static double farSideSpeed = 0.9;
 
-    public double openPos = 0.98; // TODO: This will be your stopper open position.
-    public static double closePos = 0.02; // TODO: This will be your stopper close position.
+    public double openPos = 0.28; // TODO: This will be your stopper open position.
+    public static double closePos = 0.12; // TODO: This will be your stopper close position.
     double servoPos1 = 0.44;
 
     private final AnalogInput s1;

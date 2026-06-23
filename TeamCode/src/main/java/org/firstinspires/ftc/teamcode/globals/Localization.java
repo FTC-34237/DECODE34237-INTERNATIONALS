@@ -43,10 +43,16 @@ public class Localization {
     public static Vector getVelocity() { return follower.getVelocity();}
 
     public static Pose getPose() {return follower.getPose();}
-    public static double getDistance() {
-        return RobotConstants.redGoalPose.distanceFrom(getPose());
-    }
 
+//    public static double getDistance() {
+//        return RobotConstants.redGoalPose.distanceFrom(getPose());
+//    }
+    public static double getDistance() {
+        Pose goalPose = RobotConstants.chosenAlliance.equals("RED")
+                ? RobotConstants.redGoalPose
+                : RobotConstants.blueGoalPose;
+        return goalPose.distanceFrom(getPose()) * 0.0254; // ✅ meters, correct alliance
+    }
     public static double getZLateral() {
         return follower.getPose().getY();
     }
